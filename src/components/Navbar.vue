@@ -26,6 +26,13 @@ const emit = defineEmits(['update-view'])
           Ticket Stats
         </a>
       </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link" :class="{ 'active': currentView === 'ticketForm' }"
+          @click="$emit('update-view', 'ticketForm')">
+          <Icon icon="lucide:circle-plus" width="24" height="24" />
+          Crear Ticket
+        </a>
+      </li>
     </ul>
   </div>
 </template>

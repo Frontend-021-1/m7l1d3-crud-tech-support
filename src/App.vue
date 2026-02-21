@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import Navbar from './components/Navbar.vue'
 import TicketList from './components/TicketList.vue'
 import TicketStats from './components/TicketStats.vue'
@@ -46,6 +46,16 @@ const handleStatusToggle = (id) => {
   toggleTicketStatus(id)
 }
 
+const defineViewComponent = computed(() => {
+  if (currentView.value === 'dashboard') {
+    return TicketList
+  } else if (currentView.value === 'ticketStats') {
+    return TicketStats
+  } else if (currentView.value === 'ticketForm') {
+    return TicketForm
+  }
+})
+
 </script>
 
 <template>
@@ -58,20 +68,13 @@ const handleStatusToggle = (id) => {
       <div class="col-md-9 col-lg-10">
         <main class="container my-4">
           <h1 class="display-6">Sistema de tickets</h1>
+
           <keep-alive>
-            <Transition mode="out-in" appear="true">
-              <component :is="currentView === 'dashboard' ? TicketList : TicketStats" :tickets="tickets"
-                @delete="handleDeleteTicket" @toggle-status="handleStatusToggle" />
+            <Transition mode="out-in" :appear="true">
+              <component :is="defineViewComponent" :tickets="tickets" @delete="handleDeleteTicket"
+                @toggle-status="handleStatusToggle" @create-ticket="createTicket" />
             </Transition>
           </keep-alive>
-
-          <hr class="my-4">
-
-          <div class="row justify-content-center">
-            <div class="col-md-6">
-              <TicketForm @create-ticket="createTicket" />
-            </div>
-          </div>
         </main>
       </div>
     </div>

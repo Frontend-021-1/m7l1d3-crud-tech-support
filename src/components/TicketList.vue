@@ -28,7 +28,7 @@ const handleTicketStatus = (id) => {
   <div>
     <h3 class="my-3">Tickets</h3>
     <div class="row row-cols-1 row-cols-md-3 g-3">
-      <TransitionGroup>
+      <TransitionGroup name="list">
         <div class="col" v-for="ticket in tickets" :key="ticket.id">
           <TicketCard :ticket="ticket" @delete="handleDeleteTicket" @toggle-status="handleTicketStatus" />
         </div>
@@ -38,19 +38,19 @@ const handleTicketStatus = (id) => {
 </template>
 
 <style scoped>
-.v-enter-active,
-.v-leave-active {
+.list-enter-active,
+.list-leave-active {
   transition: all 0.5s ease;
 }
 
 /* Cuando se crea el componente se traslada 30px hacia abajo */
-.v-enter-from {
+.list-enter-from {
   opacity: 0;
   transform: translateY(30px);
 }
 
 /* Cuando se destruye el componente se traslada 30px hacia arriba */
-.v-leave-to {
+.list-leave-to {
   opacity: 0;
   transform: translateY(-30px);
 }
