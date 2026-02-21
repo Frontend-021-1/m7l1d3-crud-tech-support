@@ -38,7 +38,7 @@ const handleSubmit = () => {
 
       <div class="mb-3">
         <label class="form-label" for="priority">Prioridad</label>
-        <select class="form-select" id="prioridad" aria-label="Seleccionar prioridad del ticket"
+        <select class="form-select" id="priority" aria-label="Seleccionar prioridad del ticket"
           v-model.number="priority">
           <option selected>Seleccione prioridad del Ticket</option>
           <option value="1">Baja</option>

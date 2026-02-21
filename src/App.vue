@@ -69,12 +69,12 @@ const defineViewComponent = computed(() => {
         <main class="container my-4">
           <h1 class="display-6">Sistema de tickets</h1>
 
-          <keep-alive>
-            <Transition mode="out-in" :appear="true">
+          <Transition mode="out-in" :appear="true">
+            <KeepAlive>
               <component :is="defineViewComponent" :tickets="tickets" @delete="handleDeleteTicket"
                 @toggle-status="handleStatusToggle" @create-ticket="createTicket" />
-            </Transition>
-          </keep-alive>
+            </KeepAlive>
+          </Transition>
         </main>
       </div>
     </div>
